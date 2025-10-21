@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f5f7fb; /* soft light */
+  --foreground: #0f172a; /* slate-900 */
+}
+
+/* Custom CSS variables for theme */
+:root {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b1220; /* deep navy */
+    --foreground: #e5e7eb; /* gray-200 */
+  }
+}
+
+body {
+  background: linear-gradient(180deg, #f7f9ff 0%, #f3f6fd 50%, #eef2fb 100%);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: radial-gradient(1200px 600px at 10% -10%, #14203b 0%, transparent 60%),
+      radial-gradient(1000px 500px at 110% -20%, #182c4d 0%, transparent 55%),
+      linear-gradient(180deg, #0b1220 0%, #0e1424 100%);
+  }
+}
+
+/* Weather-based hover effects */
+.weather-clear {
+  transition: all 0.3s ease;
+}
+
+.weather-clear:hover {
+  background: linear-gradient(135deg, #ffd700, #ffed4e, #fff8dc);
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+  transform: translateY(-2px);
+}
+
+.weather-clouds {
+  transition: all 0.3s ease;
+}
+
+.weather-clouds:hover {
+  background: linear-gradient(135deg, #e6f3ff, #cce7ff, #b3d9ff);
+  box-shadow: 0 0 30px rgba(0, 123, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.weather-rain {
+  transition: all 0.3s ease;
+}
+
+.weather-rain:hover {
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb, #90caf9);
+  box-shadow: 0 0 30px rgba(33, 150, 243, 0.3);
+  transform: translateY(-2px);
+  animation: rainEffect 0.5s ease-in-out;
+}
+
+.weather-snow {
+  transition: all 0.3s ease;
+}
+
+.weather-snow:hover {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef, #dee2e6);
+  box-shadow: 0 0 30px rgba(108, 117, 125, 0.3);
+  transform: translateY(-2px);
+  animation: snowEffect 0.5s ease-in-out;
+}
+
+.weather-thunderstorm {
+  transition: all 0.3s ease;
+}
+
+.weather-thunderstorm:hover {
+  background: linear-gradient(135deg, #f3e5f5, #e1bee7, #ce93d8);
+  box-shadow: 0 0 30px rgba(156, 39, 176, 0.4);
+  transform: translateY(-2px);
+  animation: lightningEffect 0.3s ease-in-out;
+}
+
+.weather-mist {
+  transition: all 0.3s ease;
+}
+
+.weather-mist:hover {
+  background: linear-gradient(135deg, #f5f5f5, #eeeeee, #e0e0e0);
+  box-shadow: 0 0 30px rgba(158, 158, 158, 0.3);
+  transform: translateY(-2px);
+  animation: mistEffect 0.5s ease-in-out;
+}
+
+/* Weather-specific animations */
+@keyframes rainEffect {
+  0% { transform: translateY(-2px) scale(1); }
+  50% { transform: translateY(-4px) scale(1.02); }
+  100% { transform: translateY(-2px) scale(1); }
+}
+
+@keyframes snowEffect {
+  0% { transform: translateY(-2px) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(5deg); }
+  100% { transform: translateY(-2px) rotate(0deg); }
+}
+
+@keyframes lightningEffect {
+  0% { transform: translateY(-2px) scale(1); }
+  25% { transform: translateY(-4px) scale(1.05); }
+  50% { transform: translateY(-2px) scale(1); }
+  75% { transform: translateY(-4px) scale(1.05); }
+  100% { transform: translateY(-2px) scale(1); }
+}
+
+@keyframes mistEffect {
+  0% { transform: translateY(-2px) scale(1); opacity: 1; }
+  50% { transform: translateY(-4px) scale(1.01); opacity: 0.8; }
+  100% { transform: translateY(-2px) scale(1); opacity: 1; }
+}
+
+/* Weather-based background effects */
+.weather-bg-clear {
+  background: linear-gradient(135deg, #ffd700, #ffed4e, #fff8dc, #f0f8ff);
+  background-size: 400% 400%;
+  animation: gradientShift 8s ease infinite;
+}
+
+.weather-bg-clouds {
+  background: linear-gradient(135deg, #e6f3ff, #cce7ff, #b3d9ff, #90caf9);
+  background-size: 400% 400%;
+  animation: gradientShift 10s ease infinite;
+}
+
+.weather-bg-rain {
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb, #90caf9, #64b5f6);
+  background-size: 400% 400%;
+  animation: gradientShift 6s ease infinite;
+}
+
+.weather-bg-snow {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef, #dee2e6, #ced4da);
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+}
+
+.weather-bg-thunderstorm {
+  background: linear-gradient(135deg, #f3e5f5, #e1bee7, #ce93d8, #ba68c8);
+  background-size: 400% 400%;
+  animation: gradientShift 4s ease infinite;
+}
+
+.weather-bg-mist {
+  background: linear-gradient(135deg, #f5f5f5, #eeeeee, #e0e0e0, #d5d5d5);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Map popup styling */
+.weather-popup .leaflet-popup-content-wrapper {
+  background: linear-gradient(135deg, #ffffff, #f8fafc);
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  border: 2px solid #e2e8f0;
+}
+
+.weather-popup .leaflet-popup-content {
+  margin: 0;
+  padding: 0;
+  font-family: inherit;
+}
+
+.weather-popup .leaflet-popup-tip {
+  background: linear-gradient(135deg, #ffffff, #f8fafc);
+  border: 2px solid #e2e8f0;
+}
+
+/* Dark mode map popup */
+@media (prefers-color-scheme: dark) {
+  .weather-popup .leaflet-popup-content-wrapper {
+    background: linear-gradient(135deg, #1f2937, #374151);
+    border-color: #4b5563;
+    color: #f9fafb;
+  }
+  
+  .weather-popup .leaflet-popup-tip {
+    background: linear-gradient(135deg, #1f2937, #374151);
+    border-color: #4b5563;
+  }
+}
